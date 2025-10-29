@@ -1,16 +1,13 @@
 
 # Dan's check-domain
 
-
 You’re hunting for a great domain, fabulous!
 
-So you open a few “domain availability” sites and type your perfect name into a big shiny search box… 
+So you open a few “domain availability” sites and type your perfect name into a big shiny search box…
 
 But **hold on**: those sites can log your queries, and names sometimes get registered right after you search them.
 
 `check-domain` keeps your brainstorming private by talking directly to RDAP (the registry protocol). No registrar search boxes, no trackers. If RDAP returns 404, the name is AVAILABLE. Simple.
-
----
 
 ## Why use this instead of online tools?
 
@@ -18,8 +15,6 @@ But **hold on**: those sites can log your queries, and names sometimes get regis
 * Lower front-running risk: your ideas do not pass through registrar funnels while you are still deciding.
 * Source of truth: RDAP is the canonical registry data. 404 means “not registered.”
 * Batch-friendly: feed multiple names, bare names auto-expand across many TLDs.
-
----
 
 ## Features
 
@@ -29,15 +24,11 @@ But **hold on**: those sites can log your queries, and names sometimes get regis
 * Clear statuses: `AVAILABLE`, `TAKEN`, or `UNKNOWN (HTTP …)`.
 * `--quiet` mode for scripting.
 
----
-
 ## Requirements
 
 * `curl`
 * Bash 4 or newer (for lowercase expansion `${var,,}`).
   macOS ships with Bash 3.2 by default. Install a newer Bash (for example `brew install bash`) or replace the lowercase line with `tr`.
-
----
 
 ## Installation
 
@@ -94,8 +85,6 @@ mkdir -p "$HOME/bin"
 ln -sf "$(pwd)/domain-check" "$HOME/bin/domain-check"
 ```
 
----
-
 ## Usage
 
 ### Check a single full domain
@@ -130,8 +119,6 @@ domain-check mybrand --tlds com,net,org,dev,app,ai
 domain-check startup --quiet
 ```
 
----
-
 ## How it works
 
 * Uses RDAP (the official registry protocol): `https://rdap.org/domain/<domain>`.
@@ -142,16 +129,12 @@ domain-check startup --quiet
   * anything else -> `UNKNOWN (HTTP …)` for transparency
 * Inputs without a dot are expanded across your TLD list and checked one by one.
 
----
-
 ## Notes and limitations
 
 * Premium or reserved names: RDAP may show them as TAKEN (200) though purchasable at special pricing. Confirm at a registrar when ready.
 * ccTLD quirks: some country TLDs have partial RDAP or WHOIS coverage. You will see `UNKNOWN` when ambiguous.
 * Race conditions: availability can change at any moment. Register immediately once you decide.
 * No pricing: this tool focuses on availability truth, not price comparison.
-
----
 
 ## Tips
 
@@ -160,10 +143,9 @@ domain-check startup --quiet
   ```bash
   domain-check mybrand yourbrand herobrand | grep 'AVAILABLE'
   ```
+
 * Keep your TLD list short while brainstorming for speed, expand later.
 * For extra privacy, use a private shell session or disable shell history.
-
----
 
 ## Uninstall
 
@@ -177,8 +159,6 @@ rm -f "$HOME/bin/domain-check"
 # If installed system-wide:
 sudo rm -f /usr/local/bin/domain-check
 ```
-
----
 
 ## License
 
