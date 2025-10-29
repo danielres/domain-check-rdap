@@ -2,7 +2,7 @@
 # Dan's check-domain
 
 
-You’re hunting for a great domain, great!
+You’re hunting for a great domain, fabulous!
 
 So you open a few “domain availability” sites and type your perfect name into a big shiny search box… 
 
