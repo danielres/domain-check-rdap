@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+
+# https://github.com/danielres/domain-check-rdap
+
 # domain-check — RDAP availability checker
 # Usage:
 #   domain-check <name-or-domain> [...] [--tlds com,net,org,app,dev] [--quiet]
